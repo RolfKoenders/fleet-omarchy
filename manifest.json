@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.rolfkoenders.fleet",
   "name": "Fleet",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "Rolf Koenders",
   "license": "MIT",
   "description": "The health of your fleet of machines in the Omarchy bar: conflicts, unreachable hosts and stopped timers at a glance.",

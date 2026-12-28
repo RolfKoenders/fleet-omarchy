@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 
 // One host in the panel: a dot in the colour of its state, its name, when it
 // last applied and what its timer says, and the first conflict if it has one.
@@ -15,7 +16,7 @@ CursorSurface {
   required property string conflictText
   required property bool isLocal
   required property bool openable
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
   property string fontFamily: Style.font.family
 
   readonly property color dim: Qt.darker(foreground, 1.55)

@@ -15,14 +15,14 @@ Item {
   property var settings: ({})
 
   readonly property var config: Model.resolveSettings(settings)
-  property var data: Model.emptyState()
+  property var result: Model.emptyState()
   property bool checking: false
   // Read by the icon so a host that goes quiet turns amber without a check.
   property double nowMs: Date.now()
 
-  readonly property var summary: Model.summarize(data, nowMs, config.notSeenMs)
-  readonly property bool available: Model.isVisible(data)
-  readonly property string headline: Model.headline(summary, data.error)
+  readonly property var summary: Model.summarize(result, nowMs, config.notSeenMs)
+  readonly property bool available: Model.isVisible(result)
+  readonly property string headline: Model.headline(summary, result.error)
 
   readonly property string stateDir: (Quickshell.env("XDG_STATE_HOME") || (Quickshell.env("HOME") + "/.local/state")) + "/omarchy"
   readonly property string statePath: stateDir + "/io.github.rolfkoenders.fleet.json"
@@ -49,15 +49,15 @@ Item {
     var code = root.overflowed ? 1 : root.exitCode;
     var run = root.overflowed ? { kind: "failed", message: "fleet status printed too much" } : Model.interpretRun(code, root.stdoutBuf);
     root.stdoutBuf = "";
-    root.data = Model.nextState(root.data, run, Date.now());
+    root.result = Model.nextState(root.result, run, Date.now());
     root.nowMs = Date.now();
     root.checking = false;
-    stateFile.setText(Model.serializeState(root.data));
+    stateFile.setText(Model.serializeState(root.result));
     root.schedule();
   }
 
   function schedule() {
-    checkTimer.interval = Model.nextCheckDelayMs(root.data.checkedAtMs, Date.now(), root.config.checkIntervalMs);
+    checkTimer.interval = Model.nextCheckDelayMs(root.result.checkedAtMs, Date.now(), root.config.checkIntervalMs);
     checkTimer.restart();
   }
 
@@ -157,7 +157,7 @@ Item {
 
   function start(text) {
     if (root.loaded) return;
-    root.data = Model.restoreState(text);
+    root.result = Model.restoreState(text);
     root.loaded = true;
     root.fleetKey = root.config.fleet.join(" ");
     root.schedule();
