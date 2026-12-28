@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 
 import "Model.js" as Model
 
@@ -11,7 +12,7 @@ Panel {
   ipcTarget: "io.github.rolfkoenders.fleet"
 
   readonly property string icon: String.fromCodePoint(0xF233)
-  readonly property color fg: bar ? bar.foreground : Color.foreground
+  readonly property color fg: bar ? bar.foreground : Commons.Color.foreground
   readonly property color dim: Qt.darker(fg, 1.55)
   readonly property string family: bar ? bar.fontFamily : Style.font.family
 
@@ -19,7 +20,7 @@ Panel {
   // the theme's own urgent colour.
   readonly property color okColor: "#6fae6f"      // semantic
   readonly property color warnColor: "#d9a441"    // semantic
-  readonly property color badColor: bar ? bar.urgent : Color.urgent
+  readonly property color badColor: bar ? bar.urgent : Commons.Color.urgent
 
   // A binding, not Component.onCompleted: `bar` is still null when this
   // Panel is instantiated and is only assigned once the bar mounts it.
@@ -28,8 +29,8 @@ Panel {
   property double nowMs: Date.now()
   property int cursorIndex: -1
 
-  readonly property var summary: service ? Model.summarize(service.data, nowMs, service.config.notSeenMs) : Model.summarize(Model.emptyState(), nowMs, 0)
-  readonly property string error: service ? service.data.error : ""
+  readonly property var summary: service ? Model.summarize(service.result, nowMs, service.config.notSeenMs) : Model.summarize(Model.emptyState(), nowMs, 0)
+  readonly property string error: service ? service.result.error : ""
 
   function levelColor(level) {
     if (level === Model.GREEN) return root.okColor
@@ -105,14 +106,14 @@ Panel {
   }
 
   function checkedText() {
-    if (!root.service || !root.service.data.checkedAtMs) return "not checked yet"
-    return "checked " + Model.formatAge((root.nowMs - root.service.data.checkedAtMs) / 1000)
+    if (!root.service || !root.service.result.checkedAtMs) return "not checked yet"
+    return "checked " + Model.formatAge((root.nowMs - root.service.result.checkedAtMs) / 1000)
   }
 
   function footerText() {
     var parts = []
-    if (root.service && root.service.data.model && root.service.data.model.config !== "")
-      parts.push("config " + root.service.data.model.config)
+    if (root.service && root.service.result.model && root.service.result.model.config !== "")
+      parts.push("config " + root.service.result.model.config)
     parts.push(root.checkedText())
     return parts.join("  ·  ")
   }

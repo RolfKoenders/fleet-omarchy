@@ -26,7 +26,7 @@ fleet-omarchy/
 - `omarchy-launch-or-focus` runs its command through `eval`. Host names and the two command settings are checked in `Model.js` (`isHostName`, `splitCommand`) before they reach it. Keep it so.
 - The document fleet prints is untrusted: read only the fields the panel shows, cut and clean their text, never keep the rest.
 - Fixtures use made-up hosts (`laptop`, `server`, `box`). No real host names, paths or addresses in this repo.
-- Every `Text` sets `textFormat: Text.PlainText` and an explicit `font.family`. Colours come from the theme; the two fixed state colours are marked `// semantic` (themes have no success or warning colour).
+- Every `Text` sets `textFormat: Text.PlainText` and an explicit `font.family`. Colours come from the theme, as `Commons.Color` (Qt 6.12 has its own `Color` that shadows the bare name); the two fixed state colours are marked `// semantic` (themes have no success or warning colour).
 - No em dashes anywhere.
 
 ## Verification
